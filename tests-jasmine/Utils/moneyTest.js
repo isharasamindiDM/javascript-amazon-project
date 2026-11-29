@@ -1,4 +1,4 @@
-import {formatCurrency} from '../scripts/Utils/money.js';
+import {formatCurrency} from '../../scripts/Utils/money.js';
 
 describe('test suite: format currency', () => {
   it('convert cents into dollars', () =>{
