@@ -53,7 +53,28 @@ class Clothing extends Product { //inheritance  product is parent
     `;
   }
 }
+/*//built in class
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());*/
 
+/*
+//more details about 'this'
+console.log(this);
+function logThis() {
+  console.log(this);
+}
+logThis();  
+logThis.call('hello'); //call() method allows you to invoke a function with a specific this value and arguments provided individually.
+
+this
+const object3 = {
+  method: function() {
+    console.log(this);
+  }
+};
+console.log(object3.method()); //this refers to the object that the method is called on, which is object3 in this case.
+*/
 
 export const products = [
   {
