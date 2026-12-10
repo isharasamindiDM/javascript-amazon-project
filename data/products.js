@@ -33,6 +33,25 @@ class Product {
   getPrice(){
     return `$${formatCurrency(this.priceCents)}`;  
   }
+
+  extraInfoHTML() { 
+    return ''; //default implementation returns an empty string, subclasses can override this method to provide additional HTML content specific to their type  
+  }
+}
+
+class Clothing extends Product { //inheritance  product is parent
+  sizeChartLink;
+
+  constructor(productDetails){
+    super(productDetails); //super() call the parent constructor
+    this.sizeChartLink = productDetails.sizeChartLink;
+  }
+
+  extraInfoHTML() {//target=_blank => open in new tab
+    return `
+      <a href="${this.sizeChartLink}" target="_blank">Size Chart</a>
+    `;
+  }
 }
 
 
@@ -715,5 +734,8 @@ export const products = [
     priceCents: 2999
   }
 ].map((productDetails) => {
+  if(productDetails.type === "clothing"){
+    return new Clothing(productDetails)
+  }
   return new Product(productDetails)
 });
