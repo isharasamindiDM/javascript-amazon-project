@@ -1,15 +1,15 @@
 class Cart {
   cartItems;
-  localStorageKey;
+  #localStorageKey; //private property only can be accessed inside the class. to show the private property we use # before the property name
 
 
   constructor(localStorageKey) {
-    this.localStorageKey = localStorageKey;
-    this.loadFromStorage();
+    this.#localStorageKey = localStorageKey;
+    this.#loadFromStorage();
   } 
 
-  loadFromStorage() { //loadFromStorage() {} = shortcut for loadFromStorage: function() {}  => shorthand method definition syntax
-    this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey)); //this.cartItems ==> this use instead of cart.cartItems => when we change the object name it not affect the code because we use this instead of cart.cartItems
+  #loadFromStorage() { //loadFromStorage() {} = shortcut for loadFromStorage: function() {}  => shorthand method definition syntax
+    this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey)); //this.cartItems ==> this use instead of cart.cartItems => when we change the object name it not affect the code because we use this instead of cart.cartItems
 
     if (!this.cartItems) {
       this.cartItems = [{
@@ -25,7 +25,7 @@ class Cart {
   }
 
   saveToStorage(){
-    localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItems));
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
   }
 
   addToCart(productId){
